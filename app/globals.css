@@ -1,0 +1,285 @@
+/* ------------------------------------------------------------------
+   SKILLDIA — global tokens
+   Brand crimson approximated from the official Canva logo reference.
+------------------------------------------------------------------- */
+:root {
+  --crimson: #c8102e;
+  --crimson-deep: #9b0b22;
+  --crimson-soft: #e11d3c;
+  --ink: #0b0a0b;
+  --ink-2: #141213;
+  --paper: #f5f0ea;
+  --muted: #a39b96;
+  --font-display-stack: var(--font-display), "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --font-body-stack: var(--font-body), "Inter", "Helvetica Neue", Arial, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.intro-lock,
+html.intro-lock body {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body-stack);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ------------------------------------------------------------------
+   Cinematic intro
+   Timeline (ms):
+     0–150     crimson field
+     140–830   staggered SKILLDIA letter reveal
+     640–1245  word-by-word masked tagline reveal
+     1300–1600 iris transition into homepage
+------------------------------------------------------------------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--crimson);
+  clip-path: circle(150% at 50% 46%);
+  overflow: hidden;
+  contain: strict;
+  will-change: clip-path;
+  /* Failsafe: if JavaScript never starts or finishes the intro, the overlay
+     still clears itself so it can never block the homepage. */
+  animation: intro-failsafe 1ms linear 1640ms forwards;
+}
+
+html.intro-skip .intro {
+  display: none;
+}
+
+.intro__glow {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(45% 45% at 32% 28%, rgba(255, 255, 255, 0.12), transparent 70%),
+    radial-gradient(55% 55% at 74% 78%, rgba(60, 0, 10, 0.38), transparent 72%);
+  pointer-events: none;
+}
+
+.intro__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 34px);
+  padding: 0 6vw;
+  text-align: center;
+  will-change: transform, opacity, filter;
+}
+
+.intro.is-playing .intro__stage {
+  animation: intro-stage-out 300ms cubic-bezier(0.6, 0, 0.2, 1) 1300ms forwards;
+}
+
+.intro__logo {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: var(--font-display-stack);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 10.5vw, 8.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.intro__letter {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.06em 0.01em;
+  margin: -0.06em -0.01em;
+}
+
+.intro__letter.is-light .intro__glyph {
+  color: #ffffff;
+}
+
+.intro__letter.is-dark .intro__glyph {
+  color: #0b0a0b;
+}
+
+.intro__glyph {
+  display: inline-block;
+  transform: translate3d(0, 115%, 0) rotate(4deg);
+  opacity: 0;
+  filter: blur(8px);
+  will-change: transform, opacity, filter;
+}
+
+.intro.is-playing .intro__glyph {
+  animation: intro-glyph 440ms var(--ease-out-expo) calc(140ms + var(--i) * 36ms) forwards;
+}
+
+.intro__tagline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.28em;
+  row-gap: 0.04em;
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--font-body-stack);
+  font-size: clamp(1.12rem, 2.45vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  /* Lets the sentence break naturally into two balanced lines on phones. */
+  .intro__tagline {
+    max-width: 13em;
+  }
+}
+
+/* Each group sits in its own overflow mask. Padding keeps descenders inside
+   the mask so the baseline stays consistent across groups. */
+.intro__word {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.1em 0.06em 0.18em;
+  margin: -0.1em -0.06em -0.18em;
+  white-space: nowrap;
+}
+
+.intro__word-inner {
+  display: inline-block;
+  transform: translate3d(0, 118%, 0);
+  opacity: 0;
+  filter: blur(3px);
+  will-change: transform, opacity, filter;
+}
+
+.intro.is-playing .intro__word-inner {
+  animation: intro-tagline 350ms var(--ease-out-expo) calc(640ms + var(--w) * 88ms) forwards;
+}
+
+.intro.is-playing {
+  animation: intro-iris 300ms cubic-bezier(0.72, 0, 0.28, 1) 1300ms forwards;
+}
+
+@keyframes intro-glyph {
+  0% {
+    transform: translate3d(0, 115%, 0) rotate(3deg);
+    opacity: 0;
+    filter: blur(8px);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes intro-tagline {
+  0% {
+    transform: translate3d(0, 118%, 0);
+    opacity: 0;
+    filter: blur(3px);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes intro-stage-out {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+@keyframes intro-iris {
+  0% {
+    clip-path: circle(150% at 50% 46%);
+  }
+  100% {
+    clip-path: circle(0% at 50% 46%);
+  }
+}
+
+/* Homepage settles in underneath the iris. Only while the intro plays. */
+html.intro-play .page {
+  animation: page-settle 380ms var(--ease-out-expo) 1250ms backwards;
+}
+
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes page-settle {
+  0% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .intro {
+    display: none;
+  }
+  html.intro-play .page {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

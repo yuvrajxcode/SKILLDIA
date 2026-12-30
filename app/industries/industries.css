@@ -1,0 +1,347 @@
+/* ------------------------------------------------------------------
+   Industries directory (/industries)
+   Editorial rows: name and description on the left, a custom line
+   emblem inside a fine orbit ring on the right. Hover and keyboard
+   focus share the same restrained motion.
+------------------------------------------------------------------- */
+
+.idir {
+  margin: clamp(36px, 5vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-dark);
+}
+
+.idir__item {
+  border-bottom: 1px solid var(--line-dark);
+  scroll-margin-top: 110px;
+}
+
+.idir__row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 3.2em minmax(0, 1fr) clamp(88px, 10vw, 116px) 42px;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 30px);
+  padding: clamp(18px, 2.2vw, 26px) 6px;
+  color: var(--paper);
+}
+
+/* Soft crimson wash that appears behind the row on hover / focus. */
+.idir__row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(200, 16, 46, 0) 25%,
+    rgba(200, 16, 46, 0.08) 72%,
+    rgba(200, 16, 46, 0.15) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 380ms var(--ease-soft);
+}
+
+/* Crimson underline sweep, shared with the homepage industry list. */
+.idir__row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--crimson-soft);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 560ms var(--ease-out-expo);
+}
+
+.idir__row:hover::before,
+.idir__row:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.idir__row:hover::after,
+.idir__row:focus-visible::after {
+  opacity: 1;
+}
+
+.idir__row:focus-visible {
+  outline: 2px solid var(--crimson-soft);
+  outline-offset: 4px;
+}
+
+.idir__num {
+  align-self: start;
+  padding-top: 0.4em;
+  font-family: var(--font-display-stack);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--crimson-soft);
+  transition: color 300ms var(--ease-soft);
+}
+
+.idir__body {
+  display: block;
+  min-width: 0;
+  transition: transform 560ms var(--ease-out-expo);
+}
+
+.idir__name {
+  display: block;
+  font-family: var(--font-display-stack);
+  font-weight: 600;
+  font-size: clamp(1.24rem, 2vw, 1.68rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transition: color 300ms var(--ease-soft);
+}
+
+.idir__text {
+  display: block;
+  margin-top: 6px;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 0.91rem;
+  line-height: 1.55;
+}
+
+/* Visual: fine orbit ring around a custom line emblem. */
+.idir__visual {
+  position: relative;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: clamp(84px, 9vw, 104px);
+  aspect-ratio: 1;
+  color: var(--paper);
+  pointer-events: none;
+}
+
+.idir__orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line-dark);
+  border-radius: 50%;
+  transition:
+    transform 700ms var(--ease-out-expo),
+    border-color 320ms var(--ease-soft);
+}
+
+/* Two fine arcs give the ring an editorial, drawn-by-hand feel. */
+.idir__orbit::before,
+.idir__orbit::after {
+  content: "";
+  position: absolute;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transition: opacity 320ms var(--ease-soft);
+}
+
+.idir__orbit::before {
+  inset: -1px;
+  border-top-color: var(--crimson-soft);
+  border-right-color: var(--crimson-soft);
+  opacity: 0.55;
+}
+
+.idir__orbit::after {
+  inset: 7px;
+  border-bottom-color: rgba(245, 240, 234, 0.16);
+  border-left-color: rgba(245, 240, 234, 0.16);
+}
+
+.idir__emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(245, 240, 234, 0.06),
+    rgba(245, 240, 234, 0) 70%
+  );
+  transition:
+    transform 560ms var(--ease-out-expo),
+    background 320ms var(--ease-soft);
+}
+
+.idir__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.idir__icon-accent {
+  stroke: var(--crimson-soft);
+}
+
+.idir__arrow {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line-dark);
+  border-radius: 50%;
+  color: var(--muted);
+  transition:
+    background-color 300ms var(--ease-soft),
+    border-color 300ms var(--ease-soft),
+    color 300ms var(--ease-soft),
+    transform 460ms var(--ease-out-expo);
+}
+
+/* Desktop hover and keyboard focus give the same feedback. */
+.idir__row:hover .idir__name,
+.idir__row:focus-visible .idir__name {
+  color: var(--crimson-soft);
+}
+
+.idir__row:hover .idir__body,
+.idir__row:focus-visible .idir__body {
+  transform: translate3d(6px, 0, 0);
+}
+
+.idir__row:hover .idir__orbit,
+.idir__row:focus-visible .idir__orbit {
+  border-color: rgba(245, 240, 234, 0.26);
+  transform: rotate(18deg) scale(1.04);
+}
+
+.idir__row:hover .idir__emblem,
+.idir__row:focus-visible .idir__emblem {
+  transform: translate3d(-3px, -2px, 0) scale(1.06);
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(200, 16, 46, 0.24),
+    rgba(200, 16, 46, 0) 72%
+  );
+}
+
+.idir__row:hover .idir__arrow,
+.idir__row:focus-visible .idir__arrow {
+  border-color: var(--crimson);
+  background: var(--crimson);
+  color: #fff;
+  transform: translate(3px, -3px);
+}
+
+/* ------------------------------------------------------------------
+   Tablet: keep the row horizontal and tighten the emblem.
+------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .idir__row {
+    grid-template-columns: 2.1em minmax(0, 1fr) 54px 32px;
+    gap: 10px;
+    padding: 16px 2px;
+  }
+
+  .idir__num {
+    padding-top: 2px;
+    font-size: 0.66rem;
+  }
+
+  .idir__name {
+    font-size: clamp(1.02rem, 2.4vw, 1.24rem);
+  }
+
+  .idir__text {
+    margin-top: 4px;
+    max-width: none;
+    font-size: 0.82rem;
+    line-height: 1.48;
+  }
+
+  .idir__visual {
+    width: 54px;
+  }
+
+  .idir__orbit::after {
+    inset: 5px;
+  }
+
+  .idir__arrow {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Mobile: compact horizontal row, readable description, no tall cards.
+------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .idir__row {
+    grid-template-columns: 1.9em minmax(0, 1fr) 44px 26px;
+    gap: 8px;
+    padding: 14px 0;
+  }
+
+  .idir__num {
+    font-size: 0.62rem;
+  }
+
+  .idir__name {
+    font-size: 1rem;
+  }
+
+  .idir__text {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .idir__visual {
+    width: 44px;
+  }
+
+  .idir__orbit::after {
+    inset: 4px;
+  }
+
+  .idir__emblem {
+    width: 64%;
+  }
+
+  .idir__arrow {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion: keep colour and opacity feedback, remove movement.
+------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .idir__row::before,
+  .idir__row::after,
+  .idir__num,
+  .idir__body,
+  .idir__name,
+  .idir__orbit,
+  .idir__orbit::before,
+  .idir__orbit::after,
+  .idir__emblem,
+  .idir__arrow {
+    transition: none !important;
+  }
+
+  .idir__row:hover .idir__body,
+  .idir__row:focus-visible .idir__body,
+  .idir__row:hover .idir__orbit,
+  .idir__row:focus-visible .idir__orbit,
+  .idir__row:hover .idir__emblem,
+  .idir__row:focus-visible .idir__emblem,
+  .idir__row:hover .idir__arrow,
+  .idir__row:focus-visible .idir__arrow {
+    transform: none;
+  }
+}
